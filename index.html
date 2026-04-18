@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Simples com Foto e Áudio</title>
+
+  <style>
+    /* Remove margens padrão */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Faz a página ocupar a tela toda */
+    body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #000;
+      position: relative;
+    }
+
+    /* A imagem ocupa a tela toda */
+    .foto {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover; /* Faz a imagem preencher sem distorcer */
+      display: block;
+    }
+
+    /* Caixa do botão */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    /* Botão para iniciar o áudio */
+    button {
+      padding: 14px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: white;
+      color: black;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Troque "foto.jpg" pelo nome da sua imagem -->
+  <img src="Imagens/PE.png" alt="Foto principal" class="foto" />
+
+  <!-- Botão para iniciar o áudio -->
+  <div class="overlay" id="overlay">
+    <button id="playButton">Tocar áudio</button>
+  </div>
+
+  <!-- Troque "audio.mp3" pelo nome do seu áudio -->
+  <audio id="meuAudio" loop>
+    <source src="MelhorAudio.mp3" type="audio/mpeg" />
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    // Pega o áudio, o botão e a camada escura
+    const audio = document.getElementById("meuAudio");
+    const playButton = document.getElementById("playButton");
+    const overlay = document.getElementById("overlay");
+
+    // Quando clicar no botão, o áudio começa e o botão some
+    playButton.addEventListener("click", () => {
+      audio.play();
+      overlay.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
